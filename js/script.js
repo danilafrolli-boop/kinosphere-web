@@ -164,49 +164,57 @@ async function initMovieDetailFromServer() {
         if (!res.ok) throw new Error('Элемент не найден');
         const item = await res.json();
 
-        detailCard.querySelector('h1').textContent = item.title;
-        detailCard.querySelector('.movie-tagline').textContent = `«${item.tagline}»`;
-        detailCard.querySelector('.movie-description p').textContent = item.description;
+        const titleEl = detailCard.querySelector('h1');
+        if (titleEl) titleEl.textContent = item.title;
+
+        const taglineEl = detailCard.querySelector('.movie-tagline');
+        if (taglineEl) taglineEl.textContent = `«${item.tagline}»`;
+
+        const descEl = detailCard.querySelector('.movie-description p');
+        if (descEl) descEl.textContent = item.description;
 
         const img = detailCard.querySelector('.movie-main-img');
-        drawPosterOnCanvas(img, item.title, `${item.year} • ${item.genre_label}`, item.id);
+        if (img) drawPosterOnCanvas(img, item.title, `${item.year} • ${item.genre_label}`, item.id);
 
         const tbody = detailCard.querySelector('.specs-table tbody');
-        tbody.innerHTML = `
-            <tr><th>Тип релиза</th><td>${item.type === 'movie' ? 'Фильм' : 'Сериал'}</td></tr>
-            <tr><th>Год выпуска</th><td>${item.year}</td></tr>
-            <tr><th>Страна</th><td>${item.country}</td></tr>
-            <tr><th>Жанр</th><td>${item.genre_label}</td></tr>
-            <tr><th>Режиссер</th><td>${item.director}</td></tr>
-            <tr><th>Длительность</th><td>${item.duration}</td></tr>
-            <tr><th>Рейтинг проекта</th><td class="rating-text">★ ${item.rating} (КиноПоиск)</td></tr>
-        `;
+        if (tbody) {
+            tbody.innerHTML = `
+                <tr><th>Тип релиза</th><td>${item.type === 'movie' ? 'Фильм' : 'Сериал'}</td></tr>
+                <tr><th>Год выпуска</th><td>${item.year}</td></tr>
+                <tr><th>Страна</th><td>${item.country}</td></tr>
+                <tr><th>Жанр</th><td>${item.genre_label}</td></tr>
+                <tr><th>Режиссер</th><td>${item.director}</td></tr>
+                <tr><th>Длительность</th><td>${item.duration}</td></tr>
+                <tr><th>Рейтинг проекта</th><td class="rating-text">★ ${item.rating} (КиноПоиск)</td></tr>
+            `;
+        }
 
-        // Кнопка добавления в «Избранное» на сервере
         const addBtn = detailCard.querySelector('.btn-primary');
-        addBtn.addEventListener('click', async () => {
-            const token = getAuthToken();
-            if (!token) {
-                alert('Сначала войдите в аккаунт на вкладке «Избранное»!');
-                window.location.href = 'watchlist.html';
-                return;
-            }
-            const addRes = await fetch('/api/watchlist', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify({ media_id: item.id })
+        if (addBtn) {
+            addBtn.addEventListener('click', async () => {
+                const token = getAuthToken();
+                if (!token) {
+                    alert('Сначала войдите в аккаунт на вкладке «Избранное»!');
+                    window.location.href = 'watchlist.html';
+                    return;
+                }
+                const addRes = await fetch('/api/watchlist', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ media_id: item.id })
+                });
+                const data = await addRes.json();
+                if (addRes.ok) {
+                    addBtn.textContent = '✓ Сохранено в базе (Избранное)';
+                    addBtn.classList.add('btn-added');
+                } else {
+                    alert(data.detail || 'Уже в списке');
+                }
             });
-            const data = await addRes.json();
-            if (addRes.ok) {
-                addBtn.textContent = '✓ Сохранено в базе (Избранное)';
-                addBtn.classList.add('btn-added');
-            } else {
-                alert(data.detail || 'Уже в списке');
-            }
-        });
+        }
     } catch (e) {
         detailCard.innerHTML = '<p class="error-msg">Элемент с таким идентификатором не найден в базе данных.</p>';
     }
