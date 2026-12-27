@@ -127,7 +127,7 @@ def init_db():
 
     conn.commit()
     conn.close()
-    class UserRegister(BaseModel):
+class UserRegister(BaseModel):
     username: str = Field(..., min_length=2, max_length=30)
     email: str = Field(..., min_length=5)
     password: str = Field(..., min_length=4)
@@ -265,7 +265,8 @@ def delete_from_watchlist(watchlist_id: int, authorization: Optional[str] = Head
     conn.commit()
     conn.close()
     return {"status": "deleted"}
-    app.mount("/css", StaticFiles(directory="css"), name="css")
+
+app.mount("/css", StaticFiles(directory="css"), name="css")
 app.mount("/js", StaticFiles(directory="js"), name="js")
 
 @app.get("/")
@@ -278,6 +279,3 @@ def serve_html(page_name: str):
     if os.path.exists(file_path):
         return FileResponse(file_path)
     return FileResponse("404.html", status_code=404)
-
-
-init_db()
