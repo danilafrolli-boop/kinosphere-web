@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог фильмов и сериалов — КиноСфера</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">🍿 КиноСфера</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html" class="active">Каталог</a></li>
+                    <li><a href="movie.html">О фильме</a></li>
+                    <li><a href="watchlist.html">Избранное</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="catalog-page max-width-container">
+        <h1>Каталог медиатеки</h1>
+
+        <div class="catalog-layout">
+            <aside class="filter-sidebar">
+                <h2>Фильтры</h2>
+                <form id="filter-form">
+                    <fieldset>
+                        <legend>Тип релиза</legend>
+                        <label><input type="checkbox" name="type" value="movie" checked> Фильмы</label>
+                        <label><input type="checkbox" name="type" value="series" checked> Сериалы</label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Жанры</legend>
+                        <label><input type="checkbox" name="genre" value="sci-fi"> Фантастика</label>
+                        <label><input type="checkbox" name="genre" value="fantasy"> Фэнтези</label>
+                        <label><input type="checkbox" name="genre" value="drama"> Драма</label>
+                        <label><input type="checkbox" name="genre" value="detective"> Детектив</label>
+                        <label><input type="checkbox" name="genre" value="comedy"> Комедия</label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Год выпуска</legend>
+                        <label><input type="radio" name="era" value="all" checked> Все годы</label>
+                        <label><input type="radio" name="era" value="2020s"> 2020 — н.в.</label>
+                        <label><input type="radio" name="era" value="2010s"> 2010 — 2019</label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Сортировка</legend>
+                        <label><input type="radio" name="sort" value="rating" checked> По рейтингу</label>
+                        <label><input type="radio" name="sort" value="year"> Сначала новые</label>
+                    </fieldset>
+
+                    <button type="button" class="btn-secondary">Применить фильтры</button>
+                    <span id="filter-error" class="error-msg"></span>
+                </form>
+            </aside>
+
+            <section class="catalog-grid">
+                <article class="movie-card" data-type="movie" data-genre="sci-fi" data-year="2024" data-rating="8.4">
+                    <img src="images/dune2.jpg" alt="Постер фильма Дюна: Часть вторая" class="movie-card-img">
+                    <div class="movie-card-content">
+                        <h3><a href="movie.html">Дюна: Часть вторая</a></h3>
+                        <p class="movie-meta">2024 • Фантастика, Приключения</p>
+                        <span class="rating-badge">★ 8.4</span>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-type="movie" data-genre="drama" data-year="2023" data-rating="8.2">
+                    <img src="images/oppenheimer.jpg" alt="Постер фильма Оппенгеймер" class="movie-card-img">
+                    <div class="movie-card-content">
+                        <h3><a href="movie.html">Оппенгеймер</a></h3>
+                        <p class="movie-meta">2023 • Биография, Драма</p>
+                        <span class="rating-badge">★ 8.2</span>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-type="movie" data-genre="sci-fi" data-year="2022" data-rating="7.8">
+                    <img src="images/avatar2.jpg" alt="Постер фильма Аватар: Путь воды" class="movie-card-img">
+                    <div class="movie-card-content">
+                        <h3><a href="movie.html">Аватар: Путь воды</a></h3>
+                        <p class="movie-meta">2022 • Фантастика, Боевик</p>
+                        <span class="rating-badge">★ 7.8</span>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-type="movie" data-genre="detective" data-year="2022" data-rating="7.9">
+                    <img src="images/batman.jpg" alt="Постер фильма Бэтмен" class="movie-card-img">
+                    <div class="movie-card-content">
+                        <h3><a href="movie.html">Бэтмен</a></h3>
+                        <p class="movie-meta">2022 • Детектив, Триллер</p>
+                        <span class="rating-badge">★ 7.9</span>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-type="movie" data-genre="comedy" data-year="2019" data-rating="8.5">
+                    <img src="images/gentlemen.jpg" alt="Постер фильма Джентльмены" class="movie-card-img">
+                    <div class="movie-card-content">
+                        <h3><a href="movie.html">Джентльмены</a></h3>
+                        <p class="movie-meta">2019 • Криминал, Комедия</p>
+                        <span class="rating-badge">★ 8.5</span>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-type="movie" data-genre="detective" data-year="2019" data-rating="8.1">
+                    <img src="images/knives_out.jpg" alt="Постер фильма Достать ножи" class="movie-card-img">
+                    <div class="movie-card-content">
+                        <h3><a href="movie.html">Достать ножи</a></h3>
+                        <p class="movie-meta">2019 • Детектив, Комедия</p>
+                        <span class="rating-badge">★ 8.1</span>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-type="series" data-genre="fantasy" data-year="2022" data-rating="8.0">
+                    <img src="images/wednesday.jpg" alt="Постер сериала Уэнсдэй" class="movie-card-img">
+                    <div class="movie-card-content">
+                        <h3><a href="movie.html">Уэнсдэй (1 сезон)</a></h3>
+                        <p class="movie-meta">2022 • Фэнтези, Комедия</p>
+                        <span class="rating-badge">★ 8.0</span>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-type="series" data-genre="drama" data-year="2023" data-rating="8.2">
+                    <img src="images/last_of_us.jpg" alt="Постер сериала Одни из нас" class="movie-card-img">
+                    <div class="movie-card-content">
+                        <h3><a href="movie.html">Одни из нас (1 сезон)</a></h3>
+                        <p class="movie-meta">2023 • Фантастика, Драма</p>
+                        <span class="rating-badge">★ 8.2</span>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-type="series" data-genre="fantasy" data-year="2011" data-rating="9.2">
+                    <img src="images/game_of_thrones.jpg" alt="Постер сериала Игра престолов" class="movie-card-img">
+                    <div class="movie-card-content">
+                        <h3><a href="movie.html">Игра престолов</a></h3>
+                        <p class="movie-meta">2011–2019 • Фэнтези, Драма</p>
+                        <span class="rating-badge">★ 9.2</span>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-type="series" data-genre="sci-fi" data-year="2016" data-rating="8.4">
+                    <img src="images/stranger_things.jpg" alt="Постер сериала Очень странные дела" class="movie-card-img">
+                    <div class="movie-card-content">
+                        <h3><a href="movie.html">Очень странные дела</a></h3>
+                        <p class="movie-meta">2016–2025 • Фантастика, Ужасы</p>
+                        <span class="rating-badge">★ 8.4</span>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-type="series" data-genre="sci-fi" data-year="2011" data-rating="8.5">
+                    <img src="images/black_mirror.jpg" alt="Постер сериала Черное зеркало" class="movie-card-img">
+                    <div class="movie-card-content">
+                        <h3><a href="movie.html">Черное зеркало</a></h3>
+                        <p class="movie-meta">2011–2025 • Фантастика, Триллер</p>
+                        <span class="rating-badge">★ 8.5</span>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-type="series" data-genre="fantasy" data-year="2021" data-rating="8.7">
+                    <img src="images/arcane.jpg" alt="Постер сериала Аркейн" class="movie-card-img">
+                    <div class="movie-card-content">
+                        <h3><a href="movie.html">Аркейн</a></h3>
+                        <p class="movie-meta">2021–2024 • Анимация, Фэнтези</p>
+                        <span class="rating-badge">★ 8.7</span>
+                    </div>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 КиноСфера. Твой проводник в мире кино.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

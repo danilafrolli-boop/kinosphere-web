@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кинотека — Интерстеллар (2014)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo" aria-label="На главную Кинотека">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <rect width="36" height="36" rx="8" fill="#E50914"/>
+                    <polygon points="14,10 26,18 14,26" fill="#FFFFFF"/>
+                </svg>
+                <span>Кинотека</span>
+            </a>
+            <nav class="main-nav" aria-label="Основная навигация">
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="item.html" class="active">О фильме</a></li>
+                    <li><a href="watchlist.html">Посмотреть позже</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="item-detail">
+            <div class="item-poster">
+                <div class="poster-stub" role="img" aria-label="Постер фильма Интерстеллар">Интерстеллар (2014)</div>
+            </div>
+            <div class="item-info">
+                <h1>Интерстеллар (2014)</h1>
+                <p class="item-rating">Рейтинг зрителей: <strong>8.6 / 10</strong></p>
+
+                <dl class="specs-list">
+                    <dt>Тип:</dt>
+                    <dd>Художественный фильм</dd>
+                    <dt>Страна:</dt>
+                    <dd>США, Великобритания, Канада</dd>
+                    <dt>Жанр:</dt>
+                    <dd>Фантастика, драма, приключения</dd>
+                    <dt>Режиссер:</dt>
+                    <dd>Кристофер Нолан</dd>
+                    <dt>Длительность:</dt>
+                    <dd>169 мин.</dd>
+                </dl>
+
+                <h2>Описание</h2>
+                <p>Когда засуха, пыльные бури и вымирание растений приводят человечество к продовольственному кризису, коллектив исследователей и учёных отправляется сквозь червоточину в путешествие, чтобы превзойти прежние ограничения для космических путешествий человека и найти планету с подходящими для человечества условиями.</p>
+
+                <div class="item-actions">
+                    <a href="watchlist.html" class="btn btn-primary">+ В «Посмотреть позже»</a>
+                    <label for="user-score" class="sr-only">Ваша оценка</label>
+                    <select id="user-score" class="score-select">
+                        <option value="">Оценить фильм</option>
+                        <option value="10">10 — Шедевр</option>
+                        <option value="9">9 — Отлично</option>
+                        <option value="8">8 — Очень хорошо</option>
+                        <option value="7">7 — Хорошо</option>
+                    </select>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Кинотека. Учебный проект (Вариант № 21).</p>
+        </div>
+    </footer>
+</body>
+</html>

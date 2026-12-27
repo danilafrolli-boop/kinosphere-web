@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — КиноСфера</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">🍿 КиноСфера</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="movie.html">О фильме</a></li>
+                    <li><a href="watchlist.html">Избранное</a></li>
+                    <li><a href="contacts.html" class="active">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contacts-page max-width-container">
+        <h1>Связаться с нами</h1>
+        
+        <div class="contacts-layout">
+            <section class="info-block">
+                <h2>Наш офис</h2>
+                <p class="contacts-slogan">«КиноСфера — твой проводник в мире кино.»</p>
+                <address class="contacts-address">
+                    <p><strong>Адрес:</strong> г. Санкт-Петербург, Невский проспект, д. 10</p>
+                    <p><strong>Телефон:</strong> <a href="tel:+78121234567">+7 (812) 123-45-67</a></p>
+                    <p><strong>Режим работы:</strong> Ежедневно с 10:00 до 22:00</p>
+                    <p><strong>Email:</strong> support@kinosphere.ru</p>
+                </address>
+
+                <div class="api-widget" id="weather-widget">
+                    <h3>Погода для киновечера (Санкт-Петербург)</h3>
+                    <p id="weather-status" class="api-status-loading">Загрузка актуальных данных...</p>
+                    <div id="weather-content" class="hidden"></div>
+                </div>
+            </section>
+
+            <section class="form-block">
+                <h2>Форма обратной связи</h2>
+                <form id="feedback-form" class="feedback-form" novalidate>
+                    <div class="form-group">
+                        <label for="username">Ваше имя:</label>
+                        <input type="text" id="username" name="name" placeholder="Иван Иванов">
+                        <span class="error-msg" id="error-name"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="useremail">Электронная почта:</label>
+                        <input type="email" id="useremail" name="email" placeholder="example@mail.ru">
+                        <span class="error-msg" id="error-email"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="usermessage">Сообщение или отзыв:</label>
+                        <textarea id="usermessage" name="message" rows="5" placeholder="Введите текст вашего обращения..."></textarea>
+                        <span class="error-msg" id="error-message"></span>
+                    </div>
+                    <button type="submit" class="btn-primary">Отправить сообщение</button>
+                    <div id="form-result" class="form-success-banner hidden"></div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 КиноСфера. Твой проводник в мире кино.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
