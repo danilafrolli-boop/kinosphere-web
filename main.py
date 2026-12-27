@@ -127,5 +127,19 @@ def init_db():
 
     conn.commit()
     conn.close()
+    app.mount("/css", StaticFiles(directory="css"), name="css")
+app.mount("/js", StaticFiles(directory="js"), name="js")
+
+@app.get("/")
+def serve_index():
+    return FileResponse("index.html")
+
+@app.get("/{page_name}.html")
+def serve_html(page_name: str):
+    file_path = f"{page_name}.html"
+    if os.path.exists(file_path):
+        return FileResponse(file_path)
+    return FileResponse("404.html", status_code=404)
+
 
 init_db()
