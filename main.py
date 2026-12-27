@@ -193,6 +193,20 @@ def login(data: UserLogin):
         raise HTTPException(status_code=401, detail="Неверный email или пароль")
     token = secrets.token_hex(24)
     ACTIVE_SESSIONS[token] = user["id"]
+        return {"token": token, "user": {"id": user_id, "username": data.username.strip(), "email": data.email.strip()}}
+
+@app.post("/api/login")
+def login(data: UserLogin):
+    conn = get_db()
+    user = conn.execute(
+        "SELECT id, username, email, password_hash FROM users WHERE email = ?;",
+        (data.email.strip(),)
+    ).fetchone()
+    conn.close()
+    if not user or not verify_password(data.password, user["password_hash"]):
+        raise HTTPException(status_code=401, detail="Неверный email или пароль")
+    token = secrets.token_hex(24)
+    ACTIVE_SESSIONS[token] = user["id"]
     return {"token": token, "user": {"id": user["id"], "username": user["username"], "email": user["email"]}}
 
 @app.get("/api/media")
