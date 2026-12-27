@@ -127,6 +127,9 @@ def init_db():
 
     conn.commit()
     conn.close()
+    
+init_db()
+
 class UserRegister(BaseModel):
     username: str = Field(..., min_length=2, max_length=30)
     email: str = Field(..., min_length=5)
