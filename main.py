@@ -211,6 +211,7 @@ def login(data: UserLogin):
 
 @app.get("/api/media")
 def get_media_list():
+    init_db()
     conn = get_db()
     rows = conn.execute("SELECT * FROM media_items ORDER BY rating DESC;").fetchall()
     conn.close()
